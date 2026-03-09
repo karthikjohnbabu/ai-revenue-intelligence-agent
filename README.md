@@ -1,12 +1,8 @@
-
-
-```md
 # AI Revenue Intelligence Agent
 
 An **AI-powered analytics agent** that allows users to ask business questions in natural language and retrieve insights from a revenue analytics database.
 
 The system automatically:
-
 - understands user questions
 - generates SQL queries
 - retrieves data from a star schema database
@@ -16,25 +12,22 @@ The application combines **LLM reasoning, tool-based agents, and a modern data a
 
 ---
 
-# Key Features
+## Key Features
 
 ### Natural Language Data Queries
 
 Ask questions like:
 
 ```
-
 What is the total revenue?
 Show weekly revenue trend for 2026
 Top 5 customers by revenue
 Revenue by product category
-
 ```
 
 ### AI Agent Reasoning
 
 The agent analyzes the question and decides whether to:
-
 - call a KPI tool
 - generate SQL dynamically
 
@@ -52,12 +45,11 @@ Users interact with the agent through a conversational UI built with **Streamlit
 
 ---
 
-# System Architecture
+## System Architecture
 
 The system is built as a multi-layer architecture.
 
 ```
-
 User
 │
 ▼
@@ -79,35 +71,24 @@ SQL Server Database
 │
 ▼
 Star Schema Data Warehouse
-
 ```
 
 ---
 
-# Tech Stack
+## Tech Stack
 
-### Frontend
-Streamlit
+| Layer | Technology |
+|---|---|
+| Frontend | Streamlit |
+| Backend API | FastAPI |
+| AI Agent | OpenAI LLM with tool-calling |
+| Database | Microsoft SQL Server |
+| Data Model | Star Schema (Fact + Dimensions) |
+| Language | Python |
 
-### Backend API
-FastAPI
-
-### AI Agent
-OpenAI LLM with tool-calling
-
-### Database
-Microsoft SQL Server
-
-### Data Model
-Star Schema (Fact + Dimensions)
-
-### Language
-Python
-
-### Libraries
+**Libraries:**
 
 ```
-
 fastapi
 uvicorn
 streamlit
@@ -117,72 +98,51 @@ pyodbc
 openai
 python-dotenv
 requests
-
 ```
 
 ---
 
-# Database Schema
+## Database Schema
 
 The system uses a **star schema** commonly used in analytics platforms.
 
-## Fact Table
-
-`fact_sales`
+### Fact Table — `fact_sales`
 
 Contains transactional metrics:
 
-- date_key
-- customer_key
-- product_key
-- region_key
-- quantity
-- revenue
-- cost
-- tax_amount
-- discount_amount
+| Column | Description |
+|---|---|
+| date_key | Foreign key to dim_date |
+| customer_key | Foreign key to dim_customer |
+| product_key | Foreign key to dim_product |
+| region_key | Foreign key to dim_region |
+| quantity | Units sold |
+| revenue | Total revenue |
+| cost | Cost of goods |
+| tax_amount | Tax applied |
+| discount_amount | Discount applied |
+
+### Dimension Tables
+
+**dim_customer**
+- customer_key, customer_name, customer_segment, country
+
+**dim_product**
+- product_key, product_name, category, brand
+
+**dim_region**
+- region_key, region_name, country
+
+**dim_date**
+- date_key, full_date, day, month, quarter, year
 
 ---
 
-## Dimension Tables
+## How the AI Agent Works
 
-### dim_customer
-
-- customer_key
-- customer_name
-- customer_segment
-- country
-
-### dim_product
-
-- product_key
-- product_name
-- category
-- brand
-
-### dim_region
-
-- region_key
-- region_name
-- country
-
-### dim_date
-
-- date_key
-- full_date
-- day
-- month
-- quarter
-- year
-
----
-
-# How the AI Agent Works
-
-The agent follows a **reasoning loop**.
+The agent follows a **reasoning loop**:
 
 ```
-
 User Question
 ↓
 LLM interprets intent
@@ -194,23 +154,17 @@ Execute KPI tool OR SQL query
 Retrieve data
 ↓
 LLM explains results
-
 ```
 
 ### Example
 
-User:
-
+**User:**
 ```
-
 Show weekly revenue trend
-
 ```
 
-Agent reasoning:
-
+**Agent reasoning:**
 ```
-
 No KPI tool exists
 ↓
 Generate SQL query
@@ -220,108 +174,82 @@ Execute SQL
 Return results
 ↓
 Explain insight
-
 ```
 
 ---
 
-# Running the Project
+## Running the Project
 
-### Install dependencies
+### 1. Install dependencies
 
-```
-
+```bash
 pip install -r requirements.txt
-
 ```
 
-### Start backend API
+### 2. Start backend API
 
-```
-
+```bash
 uvicorn main:app --reload
-
 ```
 
-### Start Streamlit UI
+### 3. Start Streamlit UI
 
-```
-
+```bash
 streamlit run app.py
-
 ```
 
-### Open browser
+### 4. Open browser
 
 ```
-
-[http://localhost:8501](http://localhost:8501)
-
+http://localhost:8501
 ```
 
 ---
 
-# Example Questions to Try
+## Example Questions to Try
 
 ```
-
 What is the total revenue?
-
 Show monthly revenue trend
-
 Top 5 customers by revenue
-
 Revenue by region
-
 Which product category has the highest revenue?
-
 Explain the database schema
-
 ```
 
 ---
 
-# Safety Guardrails
+## Safety Guardrails
 
 The SQL tool only allows **read-only queries**.
 
-Blocked operations include:
+Blocked operations:
 
 ```
-
-DROP
-DELETE
-UPDATE
-INSERT
-ALTER
-TRUNCATE
-
+DROP, DELETE, UPDATE, INSERT, ALTER, TRUNCATE
 ```
 
 This ensures the agent cannot modify or damage the database.
 
 ---
 
-# Project Structure
+## Project Structure
 
 ```
-
-ai-revenue-intelligence-agent
-
-app.py              Streamlit chat UI
-main.py             FastAPI backend
-ai_agent.py         LLM agent logic
-db.py               Database connection
-kpi_service.py      KPI query tools
-memory_store.py     Conversation memory
-test_db.py          Database connection test
-requirements.txt    Python dependencies
-
+ai-revenue-intelligence-agent/
+├── app.py              # Streamlit chat UI
+├── main.py             # FastAPI backend
+├── ai_agent.py         # LLM agent logic
+├── db.py               # Database connection
+├── kpi_service.py      # KPI query tools
+├── memory_store.py     # Conversation memory
+├── test_db.py          # Database connection test
+└── requirements.txt    # Python dependencies
 ```
 
 ---
 
-# Use Cases
+## Use Cases
 
 - Business analytics
 - Revenue analysis
@@ -331,7 +259,7 @@ requirements.txt    Python dependencies
 
 ---
 
-# Future Improvements
+## Future Improvements
 
 - Schema auto-discovery from database
 - Self-correcting SQL generation
@@ -341,36 +269,12 @@ requirements.txt    Python dependencies
 
 ---
 
-# Author
+## Author
 
-Karthik John Babu
+**Karthik John Babu**
 
 ---
 
-# License
+## License
 
 MIT License
-```
-
----
-
-### Next step
-
-Create the file and push it:
-
-```bash
-touch README.md
-```
-
-Paste the content.
-
-Then run:
-
-```bash
-git add README.md
-git commit -m "Add project README"
-git push
-```
-
----
-
